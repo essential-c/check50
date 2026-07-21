@@ -302,11 +302,12 @@ def main():
                         help=_("run checks completely offline (implies --local, --no-download-checks and --no-install-dependencies)"))
     parser.add_argument("-l", "--local",
                         action="store_true",
+                        default=True,
                         help=_("run checks locally instead of uploading to cs50"))
     parser.add_argument("-o", "--output",
                         action="store",
                         nargs="+",
-                        default=["ansi", "html"],
+                        default=["ansi"],
                         choices=["ansi", "json", "html"],
                         help=_("format of check results"))
     parser.add_argument("--target",
@@ -326,6 +327,7 @@ def main():
                                '\ndebug: adds the output of all commands run.'))
     parser.add_argument("--ansi-log",
                         action="store_true",
+                        default=True,
                         help=_("display log in ansi output mode"))
     parser.add_argument("--no-download-checks",
                         action="store_true",
@@ -344,7 +346,8 @@ def main():
     if not args.dev and not args.offline and not args.local:
         check_version()
 
-    internal.slug = args.slug
+    # Complete the slug with the proper prefix
+    internal.slug = "essential-c/exercises/main/" + args.slug
 
     # Validate arguments and apply defaults
     process_args(args)
@@ -445,3 +448,4 @@ def should_fail(results):
 
 if __name__ == "__main__":
     main()
+
