@@ -347,7 +347,7 @@ def main():
         check_version()
 
     # Complete the slug with the proper prefix
-    internal.slug = "essential-c/exercises/main/" + args.slug
+    internal.slug = "c-programming-essentials/exercises/main/" + args.slug
 
     # Validate arguments and apply defaults
     process_args(args)
